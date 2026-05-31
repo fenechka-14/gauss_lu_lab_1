@@ -1,27 +1,20 @@
 #ifndef MATRIX_H
 #define MATRIX_H
 
-#include <vector>
+#include "DynamicArray.h"
 
-using Matrix = std::vector<std::vector<double>>;
-using Vector = std::vector<double>;
+using Matrix = DynamicArray<DynamicArray<double>>;
+using Vector = DynamicArray<double>;
 
-// Генерация случайной матрицы
 Matrix generateRandomMatrix(int n, unsigned seed = 42);
-
-// Генерация случайной правой части
 Vector generateRandomRHS(int n, unsigned seed = 123);
-
-// Генерация матрицы Гильберта
 Matrix hilbertMatrix(int n);
 
-// Вычисление нормы вектора
 double vectorNorm(const Vector& v);
-
-// Вычисление невязки ||Ax - b||
 double residualNorm(const Matrix& A, const Vector& x, const Vector& b);
-
-// Вычисление относительной погрешности
 double relativeError(const Vector& x, const Vector& x_true);
+
+void printMatrix(const Matrix& A);
+void printVector(const Vector& v);
 
 #endif
